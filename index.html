@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Starlit Memories · 星光回忆树</title>
+  <meta name="description" content="A 3D particle Christmas tree that holds your photos. Turn it into a galaxy with a wave of your hand, add your own music and export a video. Everything runs in your browser." />
+  <meta property="og:title" content="Starlit Memories · 星光回忆树" />
+  <meta property="og:description" content="Hang your photos on a 3D particle tree, open your hand to scatter it into a galaxy, and export a video. Photos never leave your device." />
+  <meta property="og:image" content="https://yzh888.github.io/starlit-memories/docs/tree.jpg" />
+  <meta name="theme-color" content="#05060d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l7 17h18l-14 11 5 18-16-10-16 10 5-18L7 21h18z' fill='%23ffd56b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D scene"></canvas>
+  <div class="vignette" id="vignette"></div>
+
+  <header class="title-block" id="titleBlock">
+    <h1 id="title" contenteditable="true" spellcheck="false">Merry Christmas</h1>
+    <p id="subtitle" contenteditable="true" spellcheck="false"></p>
+  </header>
+
+  <nav class="topbar" id="topbar">
+    <button class="icon-btn" id="btnLang" data-i18n-title="langTip">EN</button>
+    <button class="icon-btn" id="btnPanel" data-i18n-title="panelTip">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <button class="icon-btn" id="btnHide" data-i18n-title="hideTip">
+      <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnFull" data-i18n-title="fullTip">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </nav>
+
+  <aside class="panel" id="panel">
+    <section>
+      <h2 data-i18n="sceneTitle"></h2>
+      <div class="row two">
+        <button class="btn" id="btnTree" data-i18n="tree"></button>
+        <button class="btn" id="btnGalaxy" data-i18n="galaxy"></button>
+      </div>
+      <div class="themes" id="themes">
+        <button class="chip" data-theme="classic"><i style="--c1:#2f9e4f;--c2:#ffd56b"></i><span data-i18n="themeClassic"></span></button>
+        <button class="chip" data-theme="frost"><i style="--c1:#5fb3ff;--c2:#ffffff"></i><span data-i18n="themeFrost"></span></button>
+        <button class="chip" data-theme="blossom"><i style="--c1:#ff5f9e;--c2:#ffe08a"></i><span data-i18n="themeBlossom"></span></button>
+      </div>
+    </section>
+
+    <section>
+      <h2><span data-i18n="photosTitle"></span><em id="photoCount"></em></h2>
+      <label class="btn wide upload">
+        <input type="file" id="inputPhotos" accept="image/*" multiple hidden />
+        <span data-i18n="uploadPhotos"></span>
+      </label>
+      <div class="row two">
+        <button class="btn" id="btnRandom" data-i18n="randomPhoto"></button>
+        <button class="btn" id="btnBack" data-i18n="putBack"></button>
+      </div>
+      <button class="link" id="btnClear" data-i18n="clearPhotos"></button>
+      <p class="note" data-i18n="privacyNote"></p>
+    </section>
+
+    <section>
+      <h2><span data-i18n="musicTitle"></span><em id="trackName"></em></h2>
+      <div class="row two">
+        <button class="btn" id="btnPlay" data-i18n="play"></button>
+        <label class="btn upload">
+          <input type="file" id="inputMusic" accept="audio/*" hidden />
+          <span data-i18n="uploadMusic"></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="gestureTitle"></h2>
+      <button class="btn wide" id="btnCam" data-i18n="camOn"></button>
+      <p class="status" id="camStatus"></p>
+      <ul class="legend">
+        <li><b>✊</b><span data-i18n="gFist"></span></li>
+        <li><b>🖐</b><span data-i18n="gOpen"></span></li>
+        <li><b>↔</b><span data-i18n="gMove"></span></li>
+        <li><b>🤏</b><span data-i18n="gPinch"></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="recordTitle"></h2>
+      <button class="btn wide record" id="btnRec"><i class="dot"></i><span id="recLabel" data-i18n="recStart"></span></button>
+      <p class="note" data-i18n="recNote"></p>
+    </section>
+  </aside>
+
+  <div class="hint" id="hint" data-i18n="hint"></div>
+
+  <div class="cam" id="cam" hidden>
+    <video id="camVideo" playsinline muted></video>
+    <canvas id="camOverlay"></canvas>
+  </div>
+  <div class="hand-cursor" id="handCursor"></div>
+
+  <div class="toast" id="toast"></div>
+  <div class="loader" id="loader"><div class="spark"></div><p data-i18n="loading"></p></div>
+
+  <noscript>This page needs JavaScript and WebGL.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
