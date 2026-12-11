@@ -34,7 +34,7 @@ No install, no sign-up. Open the link on a computer or phone and it runs.
   - ↔ Move your palm: orbit the camera
   - 🤏 Pinch: grab the photo nearest your hand; release to put it back
 - **Music that drives the light.** A built-in music-box *Jingle Bells* is synthesised live with Web Audio, so no audio file is shipped. You can also play your own MP3. Bloom and particle size pulse with the bass.
-- **Export a video.** Records the 3D scene, your title and the music to MP4 (or WebM, depending on the browser), up to 60 seconds.
+- **Export a video.** Records the 3D scene, your title and the music to MP4 (or WebM, depending on the browser), up to 60 seconds. With the camera on, the video corner can show your hand skeleton (default, face-free), the camera view, or nothing.
 - **Make it yours.** Click the title or subtitle to edit them. Three colour themes (Classic, Frost, Blossom), Chinese/English UI, and it works on phones.
 - **Private by design.** Photos are stored in your browser's IndexedDB. There is no server and no upload. Hand tracking runs locally with MediaPipe.
 
@@ -115,7 +115,7 @@ Recent Chrome, Edge, Safari and Firefox on desktop and mobile. Hand gestures nee
   - ↔ 移动手掌：旋转视角
   - 🤏 捏合：抓起离手最近的照片，松开放回
 - **音乐带动光效：** 内置一段八音盒版《Jingle Bells》，由 Web Audio 实时合成，不带任何音频文件。也可以换成你自己的 MP3。光晕和粒子会跟着低音一起跳动。
-- **导出视频：** 把 3D 画面、标题和音乐一起录成 MP4 或 WebM（取决于浏览器），最长 60 秒。
+- **导出视频：** 把 3D 画面、标题和音乐一起录成 MP4 或 WebM（取决于浏览器），最长 60 秒。开着摄像头录的时候，视频左上角可以显示手势骨架（默认，不露脸）、摄像头画面，或者什么都不显示。
 - **改成你的样子：** 点标题、副标题就能直接改字。有三套配色（经典金绿、冰雪蓝、樱花粉），中英文界面，手机也能用。
 
 ### 怎么用

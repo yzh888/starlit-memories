@@ -98,7 +98,13 @@
 
     <section>
       <h2 data-i18n="recordTitle"></h2>
-      <button class="btn wide record" id="btnRec"><i class="dot"></i><span id="recLabel" data-i18n="recStart"></span></button>
+      <p class="sublabel" data-i18n="recHandLabel"></p>
+      <div class="themes rec-hand" id="recHand">
+        <button class="chip" data-hand="skeleton"><span data-i18n="recHandSkeleton"></span></button>
+        <button class="chip" data-hand="video"><span data-i18n="recHandVideo"></span></button>
+        <button class="chip" data-hand="none"><span data-i18n="recHandNone"></span></button>
+      </div>
+      <button class="btn wide record" id="btnRec" style="margin-top:10px"><i class="dot"></i><span id="recLabel" data-i18n="recStart"></span></button>
       <p class="note" data-i18n="recNote"></p>
     </section>
   </aside>

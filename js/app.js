@@ -58,6 +58,8 @@ const state = {
   theme: THEMES[localStorage.getItem("sm-theme")] ? localStorage.getItem("sm-theme") : "classic",
   focused: null,
   lastHandAt: 0,
+  // What the recording shows in its corner while the camera is on.
+  recHand: ["skeleton", "video", "none"].includes(localStorage.getItem("sm-rec-hand")) ? localStorage.getItem("sm-rec-hand") : "skeleton",
 };
 
 // ---------------------------------------------------------------- renderer
@@ -675,11 +677,12 @@ function refreshMusicUi() {
 
 // ---------------------------------------------------------------- hands
 const cursor = $("handCursor");
-const hs = { gesture: "none", count: 0, stable: "none", lastX: null, lastY: null, pinching: false };
+const hs = { gesture: "none", count: 0, stable: "none", lastX: null, lastY: null, pinching: false, cursor: null };
 let tracker = null;
 
 function onHands(hands) {
   if (!hands.length) {
+    hs.cursor = null;
     cursor.classList.remove("on", "pinch");
     hs.lastX = null;
     hs.gesture = "none";
@@ -700,6 +703,7 @@ function onHands(hands) {
   cursor.style.top = `${cy}px`;
   cursor.classList.add("on");
   cursor.classList.toggle("pinch", !!pinchHand);
+  hs.cursor = { x: cx, y: cy, pinch: !!pinchHand };
 
   if (h.gesture === hs.gesture) hs.count++;
   else {
@@ -805,6 +809,72 @@ function drawRecordFrame() {
   ctx.font = `italic ${Math.round(size * 0.22)}px "Cormorant Garamond", serif`;
   ctx.fillStyle = "rgba(243,239,230,0.7)";
   ctx.fillText(subEl.textContent, rc.width / 2, h * 0.04 + size * 1.12);
+  if (tracker?.running && state.recHand !== "none") drawHandInset(ctx, rc);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// Camera inset (top-left, like the page) plus the on-screen hand cursor.
+function drawHandInset(ctx, rc) {
+  const video = $("camVideo");
+  const overlay = $("camOverlay");
+  const w = Math.round(rc.width * 0.17);
+  const h = Math.round((w * (overlay.height || 3)) / (overlay.width || 4));
+  const m = Math.round(rc.width * 0.015);
+  const r = Math.round(w * 0.07);
+  ctx.save();
+  roundRect(ctx, m, m, w, h, r);
+  ctx.clip();
+  if (state.recHand === "video" && video.readyState >= 2) {
+    ctx.translate(m + w, m);
+    ctx.scale(-1, 1);
+    ctx.drawImage(video, 0, 0, w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  } else {
+    ctx.fillStyle = "rgba(8,10,20,0.78)";
+    ctx.fillRect(m, m, w, h);
+  }
+  ctx.drawImage(overlay, m, m, w, h);
+  ctx.restore();
+  ctx.save();
+  roundRect(ctx, m, m, w, h, r);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = Math.max(1, rc.width / 960);
+  ctx.stroke();
+  ctx.restore();
+
+  if (hs.cursor) {
+    const k = rc.width / innerWidth;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ffd56b";
+    const rad = (hs.cursor.pinch ? 9 : 13) * k;
+    ctx.save();
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 16 * k;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2 * k;
+    ctx.beginPath();
+    ctx.arc(hs.cursor.x * k, hs.cursor.y * k, rad, 0, Math.PI * 2);
+    if (hs.cursor.pinch) {
+      ctx.fillStyle = accent;
+      ctx.fill();
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function setRecHand(mode) {
+  state.recHand = mode;
+  localStorage.setItem("sm-rec-hand", mode);
+  document.querySelectorAll("#recHand .chip").forEach((c) => c.classList.toggle("active", c.dataset.hand === mode));
 }
 
 function pickMime() {
@@ -958,6 +1028,8 @@ function wireUi() {
   };
   $("btnCam").onclick = toggleCamera;
   $("btnRec").onclick = toggleRecording;
+  document.querySelectorAll("#recHand .chip").forEach((c) => (c.onclick = () => setRecHand(c.dataset.hand)));
+  setRecHand(state.recHand);
 
   addEventListener("keydown", (e) => {
     if (document.activeElement?.isContentEditable) return;
