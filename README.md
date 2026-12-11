@@ -2,15 +2,27 @@
 
 A 3D particle Christmas tree that holds your photos. Open your hand to scatter it into a spiral galaxy, close it to gather the tree back, and export the whole thing as a video with your own music. It is one static page, and your photos never leave your browser.
 
-**[Live demo → yzh888.github.io/starlit-memories](https://yzh888.github.io/starlit-memories/)**
+<p align="center">
+  <a href="https://yzh888.github.io/starlit-memories/"><img alt="Play it now in your browser" src="https://img.shields.io/badge/%E2%96%B6%20Play%20now%20%C2%B7%20%E7%AB%8B%E5%8D%B3%E4%BD%93%E9%AA%8C-yzh888.github.io%2Fstarlit--memories-ffd56b?style=for-the-badge&labelColor=0b0d18"></a>
+</p>
 
-[中文说明](#中文说明)
+<p align="center">
+  <a href="https://yzh888.github.io/starlit-memories/">Tree</a> ·
+  <a href="https://yzh888.github.io/starlit-memories/?mode=galaxy">Galaxy</a> ·
+  <a href="https://yzh888.github.io/starlit-memories/?theme=frost">Frost theme</a> ·
+  <a href="https://yzh888.github.io/starlit-memories/?mode=galaxy&theme=blossom">Blossom galaxy</a> ·
+  <a href="#中文说明">中文说明</a>
+</p>
 
-![The particle tree with photos](docs/tree.jpg)
+No install, no sign-up. Open the link on a computer or phone and it runs.
 
-| Galaxy mode | A photo up close |
-| --- | --- |
-| ![Galaxy mode](docs/galaxy.jpg) | ![Focused photo](docs/photo.jpg) |
+![Tree to galaxy and back](docs/demo.gif)
+
+▶ [Watch the full exported video with sound (MP4, 38 s)](docs/demo.mp4)
+
+| The tree | Galaxy mode | A photo up close |
+| --- | --- | --- |
+| ![The particle tree with photos](docs/tree.jpg) | ![Galaxy mode](docs/galaxy.jpg) | ![Focused photo](docs/photo.jpg) |
 
 ## Features
 
@@ -91,7 +103,7 @@ Recent Chrome, Edge, Safari and Firefox on desktop and mobile. Hand gestures nee
 
 一棵会装下你照片的 3D 粒子圣诞树。张开手，它散成一片旋转的星河；握拳，又聚回成树。可以换上你自己的音乐，一键导出视频。整个项目就是一个静态网页，**照片只存在你自己的浏览器里，不会上传到任何地方**。
 
-**[在线体验 → yzh888.github.io/starlit-memories](https://yzh888.github.io/starlit-memories/)**
+**▶ [点这里直接玩 → yzh888.github.io/starlit-memories](https://yzh888.github.io/starlit-memories/)**（不用安装、不用注册，电脑和手机都能打开）
 
 ### 能做什么
 

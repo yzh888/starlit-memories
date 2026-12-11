@@ -77,10 +77,11 @@ scene.background = new THREE.Color("#05060d");
 const photoScene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 300);
-camera.position.set(0, 2, small ? 27 : 21);
+camera.position.set(0, 2.6, small ? 28 : 22.5);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 0.6, 0);
+// Aim slightly above the tree's centre so the star clears the title on screen.
+controls.target.set(0, 1.9, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.enablePan = false;
