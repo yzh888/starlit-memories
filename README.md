@@ -16,9 +16,18 @@ A 3D particle Christmas tree that holds your photos. Open your hand to scatter i
 
 No install, no sign-up. Open the link on a computer or phone and it runs.
 
+![Controlling the tree and galaxy with hand gestures on a webcam](docs/hands.gif)
+
+*Filmed on a real setup: open hand → galaxy, fist → tree. The camera inset is top-left.* ▶ [Full clip (MP4, 28 s)](docs/hands.mp4)
+
+<details>
+<summary>Exported video straight from the page (no camera)</summary>
+
 ![Tree to galaxy and back](docs/demo.gif)
 
-▶ [Watch the full exported video with sound (MP4, 38 s)](docs/demo.mp4)
+▶ [Full exported video with sound (MP4, 38 s)](docs/demo.mp4)
+
+</details>
 
 | The tree | Galaxy mode | A photo up close |
 | --- | --- | --- |
