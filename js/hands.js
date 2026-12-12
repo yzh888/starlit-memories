@@ -1,9 +1,10 @@
 // Hand tracking with MediaPipe Hand Landmarker, running entirely in the browser.
 // Emits a simplified, mirrored view of each hand: position, openness and gesture.
+// The library, its WebAssembly and the model are served from this site, so it also works where
+// Google's and other CDNs are blocked (mainland China).
 
-const VISION = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-const MODEL =
-  "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const VISION = new URL("../vendor/mediapipe", import.meta.url).href;
+const MODEL = new URL("../models/hand_landmarker.task", import.meta.url).href;
 
 const TIPS = [8, 12, 16, 20];
 const CONNECTIONS = [

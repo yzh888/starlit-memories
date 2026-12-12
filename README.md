@@ -80,7 +80,7 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
-The camera needs `localhost` or HTTPS. Three.js and MediaPipe load from jsDelivr.
+The camera needs `localhost` or HTTPS. Everything is served from the site itself (no CDN), so it also works in mainland China: Three.js in `vendor/three`, MediaPipe Tasks Vision and its WebAssembly in `vendor/mediapipe`, the hand model in `models/`, fonts in `fonts/`.
 
 ## Deploy your own copy
 
@@ -106,7 +106,7 @@ Recent Chrome, Edge, Safari and Firefox on desktop and mobile. Hand gestures nee
 
 ## License
 
-[MIT](LICENSE). *Jingle Bells* (James Lord Pierpont, 1857) is in the public domain, and the arrangement here is synthesised in code. Sample cards are drawn procedurally, so the repo contains no third-party images or audio.
+[MIT](LICENSE). *Jingle Bells* (James Lord Pierpont, 1857) is in the public domain, and the arrangement here is synthesised in code. Sample cards are drawn procedurally, so the repo contains no third-party images or audio. Bundled: [Three.js](https://threejs.org) (MIT), [MediaPipe](https://github.com/google-ai-edge/mediapipe) Tasks Vision and Hand Landmarker model (Apache-2.0), Cormorant Garamond and Great Vibes fonts (SIL OFL).
 
 ---
 
